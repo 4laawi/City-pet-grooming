@@ -1,0 +1,6 @@
+{
+  "name": "City Pet Grooming",
+  "description": "Gentle dog and cat grooming salon in Bucharest (Intrarea Patinoarului 28, Sector 3). Rated 4.9 stars across 280 Google reviews. Book online or on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
