@@ -83,10 +83,10 @@ export function LocationSection({ locale }: LocationSectionProps) {
   return (
     <section
       id="location"
-      className="scroll-mt-16 md:scroll-mt-20 relative bg-editorial-grid border-b border-[#E2DCD0]"
+      className="scroll-mt-16 md:scroll-mt-20 relative bg-editorial-grid-dark border-b border-[#E2DCD0]"
     >
-      {/* Architectural charcoal editorial graph-paper upper band */}
-      <div className="bg-editorial-grid-dark pt-14 sm:pt-20 pb-32 sm:pb-44">
+      {/* Header band */}
+      <div className="pt-14 sm:pt-20 pb-32 sm:pb-44">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <RevealBlock className="max-w-2xl">
             <div className="flex items-center gap-2.5">
