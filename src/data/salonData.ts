@@ -59,8 +59,7 @@ export const SALON_INFO = {
     lat: 44.4173,
     lng: 26.1536,
   },
-  googleMapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=City+Pet+Grooming+Intrarea+Patinoarului+28+Bucuresti',
+  googleMapsUrl: 'https://maps.app.goo.gl/96L69KQGoySqpu2k8',
   osmEmbedUrl:
     'https://www.openstreetmap.org/export/embed.html?bbox=26.1436%2C44.4113%2C26.1636%2C44.4233&layer=mapnik&marker=44.4173%2C26.1536',
   hours: {
@@ -292,14 +291,31 @@ export const GALLERY_ITEMS: GalleryItem[] = [
 
 export const CLIENT_REVIEWS: ClientReview[] = [
   {
+    id: 'pablo',
+    author: 'Pablo',
+    initial: 'P',
+    meta: 'Google Review · 5 reviews',
+    rating: 5,
+    dateLabel: '4 months ago',
+    text: 'Could not ask for a better experience and haircut! Perfect cut and nail trim. Extremely happy with the service! This is our new regular groomer 100%.',
+  },
+  {
+    id: 'ana-mishchenko',
+    author: 'Ana Mishchenko',
+    initial: 'A',
+    meta: 'Google Review · 6 reviews',
+    rating: 5,
+    dateLabel: 'a year ago',
+    text: 'I highly recommend City pet grooming! Since I got my dog last year we’re coming here every few months and his haircut is always very good. Thank you Mihaela for a great service and always finding perfect timing for appointment even in last minutes.',
+  },
+  {
     id: 'diana-b',
     author: 'Diana B',
     initial: 'D',
-    meta: 'Google Review · Verified client',
+    meta: 'Google Review · 5 reviews',
     rating: 5,
     dateLabel: 'a year ago',
     text: 'I took my dog for a grooming at this place. I want to say the lady did an exceptional job, actually; my dog has never looked prettier than he does now. The lady is very friendly, and she gives beautiful haircuts and does an awesome wash. Everything is the best. I recommend this place to everybody because they are so professional and caring.',
-    ownerReply: 'Happy clients — mission accomplished.',
   },
   {
     id: 'hana-el-dakak',
@@ -309,17 +325,6 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     rating: 5,
     dateLabel: '5 months ago',
     text: 'A remarkably professional service that sets itself apart through genuine care and meticulous attention to detail. My dog was handled with the utmost patience and left looking absolutely immaculate. A place I trust without hesitation and recommend unreservedly.',
-    ownerReply:
-      'Thank you for your wonderful review and recommendation! We are delighted that you appreciated the care, patience, and attention to detail we put into every grooming session.',
-  },
-  {
-    id: 'pablo',
-    author: 'Pablo',
-    initial: 'P',
-    meta: 'Google Review · Verified client',
-    rating: 5,
-    dateLabel: '4 months ago',
-    text: 'Could not ask for a better experience and haircut! Perfect cut and nail trim. Extremely happy with the service! This is our new regular groomer 100%.',
   },
 ];
 

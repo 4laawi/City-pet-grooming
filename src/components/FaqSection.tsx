@@ -46,7 +46,7 @@ export function FaqSection({ locale }: FaqSectionProps) {
   return (
     <section
       id="faq"
-      className="scroll-mt-16 md:scroll-mt-20 py-16 sm:py-24 bg-[#FAF8F4] border-b border-[#E2DCD0]"
+      className="scroll-mt-16 md:scroll-mt-20 py-16 sm:py-24 bg-[#FAF8F4]"
     >
       <div className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-6">
