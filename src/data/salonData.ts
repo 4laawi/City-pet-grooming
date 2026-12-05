@@ -76,12 +76,12 @@ export const SERVICES: GroomingService[] = [
     petTypes: ['dog'],
     featured: true,
     title: {
-      en: 'Full Grooming & Breed Styling',
-      ro: 'Tuns Complet & Styling pe Rasă',
+      en: 'Full Grooming',
+      ro: 'Tuns Complet',
     },
     summary: {
-      en: 'Complete one-on-one session tailored to your dog’s coat texture and breed proportions, finished by hand with patience and zero rush.',
-      ro: 'Sesiune completă individuală, adaptată tipului de blană și rasei, cu finisare atentă din foarfecă și răbdare deplină.',
+      en: 'Warm bath, gentle dry, and a fresh haircut shaped by hand.',
+      ro: 'Baie caldă, uscare blândă și un tuns proaspăt din foarfecă.',
     },
     includes: {
       en: [
@@ -100,8 +100,8 @@ export const SERVICES: GroomingService[] = [
     baseDurationMin: 90,
     basePriceRon: 160,
     priceNote: {
-      en: 'Demo estimate · final tariff set with salon',
-      ro: 'Estimare demo · tarif final confirmat cu salonul',
+      en: 'Varies by coat & size',
+      ro: 'Variază după talie și blană',
     },
   },
   {
@@ -109,12 +109,12 @@ export const SERVICES: GroomingService[] = [
     number: '02',
     petTypes: ['dog'],
     title: {
-      en: 'Bath, Blow-Dry & Hygiene Tidy',
-      ro: 'Spălat, Uscat & Igienizare',
+      en: 'Bath & Tidy',
+      ro: 'Spălat & Împrospătare',
     },
     summary: {
-      en: 'Ideal between full haircuts to keep coats soft, tangle-free, and fresh around the face, paws, and hygiene areas.',
-      ro: 'Ideal între tunsurile complete pentru o blană curată, fără câlți și îngrijită în zona ochilor și lăbuțelor.',
+      en: 'Fluffy wash, brush-out, and a neat trim around eyes and paws.',
+      ro: 'Spălare pufoasă, periere și contur curat la ochi și lăbuțe.',
     },
     includes: {
       en: [
@@ -133,8 +133,8 @@ export const SERVICES: GroomingService[] = [
     baseDurationMin: 60,
     basePriceRon: 110,
     priceNote: {
-      en: 'Demo estimate · varies by coat & size',
-      ro: 'Estimare demo · variază după talie și blană',
+      en: 'Varies by coat & size',
+      ro: 'Variază după talie și blană',
     },
   },
   {
@@ -142,12 +142,12 @@ export const SERVICES: GroomingService[] = [
     number: '03',
     petTypes: ['dog'],
     title: {
-      en: 'Puppy’s First Groom',
-      ro: 'Prima Vizită pentru Pui',
+      en: 'Puppy’s First Visit',
+      ro: 'Prima Vizită Pui',
     },
     summary: {
-      en: 'A slow, positive introduction to bath time, dryer sounds, and gentle handling so puppies grow up loving the salon.',
-      ro: 'O introducere blândă și pozitivă în lumea grooming-ului, pentru ca puiul tău să se simtă în siguranță la fiecare vizită.',
+      en: 'A sweet, slow first bath and face tidy for pups under 6 months.',
+      ro: 'Prima baie blândă și aranjare ușoară pentru pui sub 6 luni.',
     },
     includes: {
       en: [
@@ -166,8 +166,8 @@ export const SERVICES: GroomingService[] = [
     baseDurationMin: 45,
     basePriceRon: 95,
     priceNote: {
-      en: 'Demo estimate · for puppies up to 6 months',
-      ro: 'Estimare demo · pentru pui până la 6 luni',
+      en: 'For puppies up to 6 months',
+      ro: 'Pentru pui până la 6 luni',
     },
   },
   {
@@ -176,12 +176,12 @@ export const SERVICES: GroomingService[] = [
     petTypes: ['cat'],
     featured: true,
     title: {
-      en: 'Calm Cat Grooming & Styling',
-      ro: 'Cosmetică Felină & Tuns Blând',
+      en: 'Cat Grooming',
+      ro: 'Cosmetică Felină',
     },
     summary: {
-      en: 'Quiet, low-stress grooming designed around feline comfort — from smooth coat trims and dematting to nail care.',
-      ro: 'Îngrijire calmă, fără stres, adaptată ritmului pisicilor — de la tuns uniform și descâlcire până la tăiatul unghiilor.',
+      en: 'Quiet hands, soft brushing, and calm trims for picky cats.',
+      ro: 'Mâini liniștite, periere fină și tuns calm pentru pisici sensibile.',
     },
     includes: {
       en: [
@@ -200,8 +200,8 @@ export const SERVICES: GroomingService[] = [
     baseDurationMin: 60,
     basePriceRon: 150,
     priceNote: {
-      en: 'Demo estimate · adjusted for coat condition',
-      ro: 'Estimare demo · în funcție de starea blănii',
+      en: 'Adjusted for coat condition',
+      ro: 'În funcție de starea blănii',
     },
   },
   {
@@ -209,12 +209,12 @@ export const SERVICES: GroomingService[] = [
     number: '05',
     petTypes: ['dog', 'cat'],
     title: {
-      en: 'Nail Trim & Express Care',
-      ro: 'Tăiat Unghii & Îngrijire Rapidă',
+      en: 'Nail Trim & Quick Care',
+      ro: 'Unghii & Îngrijire Rapidă',
     },
     summary: {
-      en: 'Quick, careful maintenance visit for nails, paw pads, and ear cleaning between full appointments.',
-      ro: 'Vizită scurtă și atentă pentru tăiat unghii, pernițe și igienizare urechi între programările complete.',
+      en: 'Careful nail clip, paw pads, and ear check in 20 minutes.',
+      ro: 'Tăiat unghii cu grijă, pernițe și urechi curate în 20 min.',
     },
     includes: {
       en: [
@@ -231,8 +231,8 @@ export const SERVICES: GroomingService[] = [
     baseDurationMin: 20,
     basePriceRon: 45,
     priceNote: {
-      en: 'Demo estimate · quick booked slot',
-      ro: 'Estimare demo · programare scurtă',
+      en: 'Quick booked slot',
+      ro: 'Programare scurtă',
     },
   },
 ];

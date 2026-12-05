@@ -2,6 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Locale, SALON_INFO } from '../data/salonData';
 import { buildQuickWhatsAppUrl } from '../utils/booking';
+import { SafePetImage } from './SafePetImage';
 
 interface FooterProps {
   locale: Locale;
@@ -16,21 +17,19 @@ export function Footer({ locale, onLocaleChange }: FooterProps) {
   );
 
   return (
-    <footer className="bg-editorial-grid py-12">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-[#DCD5C7]">
+    <footer className="bg-editorial-grid pt-12 pb-28 md:py-12">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-7 md:gap-8 pb-8 border-b border-[#DCD5C7]">
           <div>
             <a
               href="#top"
               aria-label={SALON_INFO.name}
-              className="group inline-flex items-center gap-3 text-[#1B1F1E] transition-opacity duration-150 hover:opacity-85"
+              className="group inline-flex items-center gap-3 text-[#1B1F1E] transition-opacity duration-150 hover:opacity-85 active:scale-[0.98]"
             >
-              <img
+              <SafePetImage
                 src="/assets/aistudio/logo-pet_727333d7.png"
                 alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
+                sizes="64px"
                 className="h-14 sm:h-16 w-auto object-contain shrink-0"
               />
               <span className="flex flex-col justify-center">
@@ -42,13 +41,13 @@ export function Footer({ locale, onLocaleChange }: FooterProps) {
                 </span>
               </span>
             </a>
-            <p className="mt-2 text-sm text-[#555956]">
+            <p className="mt-3 text-base sm:text-sm text-[#555956]">
               {SALON_INFO.fullAddress}
             </p>
-            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm">
+            <div className="mt-2 flex flex-wrap items-center gap-3 sm:gap-4 text-base sm:text-sm">
               <a
                 href={`tel:${SALON_INFO.phoneRaw}`}
-                className="font-medium text-[#222726] hover:underline underline-offset-4 tabular-nums"
+                className="inline-flex items-center min-h-[44px] font-medium text-[#222726] hover:underline underline-offset-4 tabular-nums"
               >
                 {SALON_INFO.phoneDisplay}
               </a>
@@ -59,7 +58,7 @@ export function Footer({ locale, onLocaleChange }: FooterProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-medium text-[#2B5943] hover:underline underline-offset-4"
+                className="inline-flex items-center gap-1.5 min-h-[44px] font-medium text-[#2B5943] hover:underline underline-offset-4"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>WhatsApp</span>
@@ -69,45 +68,48 @@ export function Footer({ locale, onLocaleChange }: FooterProps) {
 
           <nav
             aria-label="Footer navigation"
-            className="flex flex-wrap items-center gap-6 text-sm text-[#555956]"
+            className="flex flex-wrap items-center gap-x-5 gap-y-1 text-base sm:text-sm text-[#555956]"
           >
             <a
               href="#services"
-              className="hover:text-[#222726] transition-colors"
+              className="inline-flex items-center min-h-[44px] hover:text-[#222726] transition-colors"
             >
               {locale === 'en' ? 'Services' : 'Servicii'}
             </a>
             <a
               href="#gallery"
-              className="hover:text-[#222726] transition-colors"
+              className="inline-flex items-center min-h-[44px] hover:text-[#222726] transition-colors"
             >
               {locale === 'en' ? 'Gallery' : 'Galerie'}
             </a>
             <a
               href="#reviews"
-              className="hover:text-[#222726] transition-colors"
+              className="inline-flex items-center min-h-[44px] hover:text-[#222726] transition-colors"
             >
               {locale === 'en' ? 'Reviews' : 'Recenzii'}
             </a>
             <a
               href="#booking"
-              className="hover:text-[#222726] transition-colors"
+              className="inline-flex items-center min-h-[44px] hover:text-[#222726] transition-colors"
             >
               {locale === 'en' ? 'Booking' : 'Programări'}
             </a>
             <a
               href="#location"
-              className="hover:text-[#222726] transition-colors"
+              className="inline-flex items-center min-h-[44px] hover:text-[#222726] transition-colors"
             >
               {locale === 'en' ? 'Location' : 'Locație'}
             </a>
-            <a href="#faq" className="hover:text-[#222726] transition-colors">
+            <a
+              href="#faq"
+              className="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-[#222726] transition-colors"
+            >
               {locale === 'en' ? 'FAQ' : 'Întrebări'}
             </a>
           </nav>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#555956]">
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm sm:text-xs text-[#555956]">
           <p>
             © {new Date().getFullYear()} {SALON_INFO.name} ·{' '}
             {locale === 'en'
@@ -118,7 +120,7 @@ export function Footer({ locale, onLocaleChange }: FooterProps) {
           <div
             role="group"
             aria-label="Language switcher"
-            className="inline-flex items-center gap-1 p-0.5 bg-[#FAF8F4] border border-[#DCD5C7] rounded-lg self-start sm:self-auto"
+            className="inline-flex items-center gap-1 p-1 bg-[#FAF8F4] border border-[#DCD5C7] rounded-xl self-start sm:self-auto"
           >
             {(['en', 'ro'] as const).map((code) => {
               const active = locale === code;
@@ -128,7 +130,7 @@ export function Footer({ locale, onLocaleChange }: FooterProps) {
                   type="button"
                   onClick={() => onLocaleChange(code)}
                   aria-pressed={active}
-                  className={`relative px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                  className={`relative min-h-[44px] min-w-[44px] px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${
                     active
                       ? 'text-[#FAF8F4]'
                       : 'text-[#555956] hover:text-[#222726]'
@@ -142,7 +144,7 @@ export function Footer({ locale, onLocaleChange }: FooterProps) {
                         stiffness: 420,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-md bg-[#222726]"
+                      className="absolute inset-0 rounded-lg bg-[#222726]"
                       aria-hidden="true"
                     />
                   )}

@@ -1,38 +1,37 @@
-import { PetSize, PetType, SALON_INFO, SERVICES } from '../data/salonData';
+import { Locale, PetType, SALON_INFO, SERVICES } from '../data/salonData';
 
 export interface BookingDraft {
-  ownerName: string;
-  phone: string;
-  petName: string;
   petType: PetType;
-  petSize: PetSize;
-  breed: string;
   serviceId: string;
   date: string;
   timeSlot: string;
+  ownerName: string;
+  phone: string;
   notes: string;
 }
 
-export interface ConfirmedBooking extends BookingDraft {
+export interface SubmittedBooking extends BookingDraft {
   id: string;
   createdAt: string;
   serviceName: string;
-  estimatedPriceRon: number;
-  estimatedDurationMin: number;
+  dayLabel: string;
+  whatsappUrl: string;
 }
 
 export interface ValidationErrors {
   ownerName?: string;
   phone?: string;
-  petName?: string;
-  serviceId?: string;
-  date?: string;
-  timeSlot?: string;
 }
 
-export interface TimeSlotAvailability {
-  time: string;
-  booked: boolean;
+export interface DayOption {
+  iso: string;
+  weekdayShort: string;
+  dayNumber: string;
+  monthShort: string;
+  label: string;
+  fullLabel: string;
+  isToday: boolean;
+  isTomorrow: boolean;
 }
 
 export const SALON_TIME_SLOTS = [
@@ -44,26 +43,90 @@ export const SALON_TIME_SLOTS = [
   '17:30',
 ] as const;
 
-const STORAGE_KEY = 'city_pet_grooming_demo_bookings_v1';
+const WEEKDAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+const WEEKDAYS_RO = ['Dum', 'Lun', 'Mar', 'Mie', 'Joi', 'Vin', 'Sâm'] as const;
 
-export function getTomorrowDateString(now: Date = new Date()): string {
-  const next = new Date(now);
-  next.setDate(next.getDate() + 1);
-  // Skip Sunday (0) if tomorrow is Sunday so default is a standard salon day
-  if (next.getDay() === 0) {
-    next.setDate(next.getDate() + 1);
-  }
-  const year = next.getFullYear();
-  const month = String(next.getMonth() + 1).padStart(2, '0');
-  const day = String(next.getDate()).padStart(2, '0');
+const MONTHS_EN = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const;
+const MONTHS_RO = [
+  'Ian',
+  'Feb',
+  'Mar',
+  'Apr',
+  'Mai',
+  'Iun',
+  'Iul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Noi',
+  'Dec',
+] as const;
+
+export function formatIsoDate(date: Date): string {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
 }
 
-export function getTodayDateString(now: Date = new Date()): string {
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
+/**
+ * Generates the next 7 calendar days starting from `baseDate` as tappable day options.
+ */
+export function getNextSevenDays(
+  locale: Locale = 'en',
+  baseDate: Date = new Date()
+): DayOption[] {
+  const weekdays = locale === 'ro' ? WEEKDAYS_RO : WEEKDAYS_EN;
+  const months = locale === 'ro' ? MONTHS_RO : MONTHS_EN;
+  const todayWord = locale === 'ro' ? 'Azi' : 'Today';
+  const tomorrowWord = locale === 'ro' ? 'Mâine' : 'Tomorrow';
+
+  const days: DayOption[] = [];
+  for (let offset = 0; offset < 7; offset += 1) {
+    const d = new Date(
+      baseDate.getFullYear(),
+      baseDate.getMonth(),
+      baseDate.getDate() + offset
+    );
+    const iso = formatIsoDate(d);
+    const weekdayShort = weekdays[d.getDay()];
+    const dayNumber = String(d.getDate());
+    const monthShort = months[d.getMonth()];
+    const isToday = offset === 0;
+    const isTomorrow = offset === 1;
+    const label = isToday
+      ? todayWord
+      : isTomorrow
+      ? tomorrowWord
+      : weekdayShort;
+    const fullLabel = `${weekdayShort}, ${dayNumber} ${monthShort}`;
+
+    days.push({
+      iso,
+      weekdayShort,
+      dayNumber,
+      monthShort,
+      label,
+      fullLabel,
+      isToday,
+      isTomorrow,
+    });
+  }
+
+  return days;
 }
 
 export function normalizePhoneForValidation(phone: string): string {
@@ -72,121 +135,109 @@ export function normalizePhoneForValidation(phone: string): string {
 
 export function isValidPhoneNumber(phone: string): boolean {
   const cleaned = normalizePhoneForValidation(phone);
-  // Supports Romanian local (07xxxxxxxx), +40xxxxxxxxx, or general international (+... 8-15 digits)
+  // Supports Romanian local (07xxxxxxxx), +40xxxxxxxxx, or general international (+... 9-15 digits)
   return /^(\+?[0-9]{9,15})$/.test(cleaned);
 }
 
-export function estimateDurationAndPrice(
-  serviceId: string,
-  petType: PetType,
-  petSize: PetSize
-): { durationMin: number; priceRon: number } {
-  const service = SERVICES.find((s) => s.id === serviceId) ?? SERVICES[0];
-  let price = service.basePriceRon;
-  let duration = service.baseDurationMin;
-
-  if (petType === 'dog' && service.id !== 'nail-express') {
-    if (petSize === 'medium') {
-      price += 35;
-      duration += 20;
-    } else if (petSize === 'large') {
-      price += 75;
-      duration += 40;
-    }
-  }
-
-  return { durationMin: duration, priceRon: price };
-}
-
-export function getAvailableSlots(
-  dateStr: string,
-  existingBookings: ConfirmedBooking[]
-): TimeSlotAvailability[] {
-  const takenOnDate = new Set(
-    existingBookings
-      .filter((b) => b.date === dateStr)
-      .map((b) => b.timeSlot)
-  );
-
-  return SALON_TIME_SLOTS.map((time) => ({
-    time,
-    booked: takenOnDate.has(time),
-  }));
-}
-
+/**
+ * Validates only Name and Phone with clear inline messages.
+ */
 export function validateBookingForm(
-  draft: BookingDraft,
-  todayStr: string = getTodayDateString()
+  draft: Pick<BookingDraft, 'ownerName' | 'phone'>,
+  locale: Locale = 'en'
 ): ValidationErrors {
   const errors: ValidationErrors = {};
 
   if (!draft.ownerName.trim() || draft.ownerName.trim().length < 2) {
-    errors.ownerName = 'Please enter your name.';
+    errors.ownerName =
+      locale === 'ro'
+        ? 'Te rugăm să introduci numele tău.'
+        : 'Please enter your name.';
   }
 
   if (!draft.phone.trim()) {
-    errors.phone = 'Please enter a phone or WhatsApp number.';
+    errors.phone =
+      locale === 'ro'
+        ? 'Te rugăm să introduci un număr de telefon.'
+        : 'Please enter your phone number.';
   } else if (!isValidPhoneNumber(draft.phone)) {
-    errors.phone = 'Please enter a valid phone number (e.g. +40 765 113 333).';
-  }
-
-  if (!draft.petName.trim()) {
-    errors.petName = 'Please enter your pet’s name.';
-  }
-
-  const matchedService = SERVICES.find((s) => s.id === draft.serviceId);
-  if (!matchedService) {
-    errors.serviceId = 'Please select a grooming service.';
-  }
-
-  if (!draft.date.trim()) {
-    errors.date = 'Please choose a preferred date.';
-  } else if (draft.date < todayStr) {
-    errors.date = 'Please select today or a future date.';
-  }
-
-  if (!draft.timeSlot.trim()) {
-    errors.timeSlot = 'Please pick a preferred time slot.';
+    errors.phone =
+      locale === 'ro'
+        ? 'Introdu un număr valid (ex. 0765 113 333).'
+        : 'Please enter a valid phone number.';
   }
 
   return errors;
 }
 
+export function getServicesForPetType(petType: PetType) {
+  return SERVICES.filter((s) => s.petTypes.includes(petType));
+}
+
+export interface WhatsAppMessagePayload {
+  petType: PetType;
+  serviceName: string;
+  dayLabel?: string;
+  timeSlot?: string;
+  ownerName?: string;
+  phone?: string;
+  notes?: string;
+  locale?: Locale;
+}
+
+/**
+ * Builds a pre-filled WhatsApp URL containing every detail selected or typed in the form.
+ */
 export function buildWhatsAppBookingUrl(
-  booking: Pick<
-    ConfirmedBooking,
-    | 'ownerName'
-    | 'phone'
-    | 'petName'
-    | 'petType'
-    | 'petSize'
-    | 'breed'
-    | 'serviceName'
-    | 'date'
-    | 'timeSlot'
-    | 'notes'
-  >,
+  payload: WhatsAppMessagePayload,
   whatsappDigits: string = SALON_INFO.whatsappDigits
 ): string {
-  const petDetails = [
-    booking.petName.trim(),
-    booking.petType === 'cat' ? 'Cat' : `Dog (${booking.petSize})`,
-    booking.breed.trim() ? booking.breed.trim() : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
+  const locale = payload.locale ?? 'en';
+  const petLabel =
+    locale === 'ro'
+      ? payload.petType === 'cat'
+        ? 'Pisică'
+        : 'Câine'
+      : payload.petType === 'cat'
+      ? 'Cat'
+      : 'Dog';
 
-  const lines = [
-    'Hello City Pet Grooming! I would like to request an appointment:',
-    `• Service: ${booking.serviceName}`,
-    `• Date & Time: ${booking.date} at ${booking.timeSlot}`,
-    `• Pet: ${petDetails}`,
-    `• Owner: ${booking.ownerName.trim()} (${booking.phone.trim()})`,
-    booking.notes.trim() ? `• Notes: ${booking.notes.trim()}` : null,
+  const whenParts = [
+    payload.dayLabel?.trim(),
+    payload.timeSlot?.trim()
+      ? locale === 'ro'
+        ? `la ${payload.timeSlot.trim()}`
+        : `at ${payload.timeSlot.trim()}`
+      : null,
   ].filter(Boolean);
 
+  const lines =
+    locale === 'ro'
+      ? [
+          'Bună ziua City Pet Grooming! Aș dori o programare:',
+          `• Animal: ${petLabel}`,
+          `• Serviciu: ${payload.serviceName}`,
+          whenParts.length > 0 ? `• Când: ${whenParts.join(' ')}` : null,
+          payload.ownerName?.trim()
+            ? `• Nume: ${payload.ownerName.trim()}`
+            : null,
+          payload.phone?.trim() ? `• Telefon: ${payload.phone.trim()}` : null,
+          payload.notes?.trim() ? `• Mesaj: ${payload.notes.trim()}` : null,
+        ]
+      : [
+          'Hello City Pet Grooming! I would like to book a visit:',
+          `• Pet: ${petLabel}`,
+          `• Service: ${payload.serviceName}`,
+          whenParts.length > 0 ? `• When: ${whenParts.join(' ')}` : null,
+          payload.ownerName?.trim()
+            ? `• Name: ${payload.ownerName.trim()}`
+            : null,
+          payload.phone?.trim() ? `• Phone: ${payload.phone.trim()}` : null,
+          payload.notes?.trim() ? `• Note: ${payload.notes.trim()}` : null,
+        ];
+
   return `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-    lines.join('\n')
+    lines.filter(Boolean).join('\n')
   )}`;
 }
 
@@ -195,25 +246,4 @@ export function buildQuickWhatsAppUrl(
   whatsappDigits: string = SALON_INFO.whatsappDigits
 ): string {
   return `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(message)}`;
-}
-
-export function loadSavedBookings(): ConfirmedBooking[] {
-  if (typeof window === 'undefined') return [];
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
-}
-
-export function saveBookings(bookings: ConfirmedBooking[]): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
-  } catch {
-    // Ignore storage quota errors in restricted preview contexts
-  }
 }

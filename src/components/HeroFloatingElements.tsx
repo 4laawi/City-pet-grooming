@@ -15,7 +15,7 @@ interface FloatingWrapperProps {
 
 /**
  * Separates spring-smoothed mouse parallax (outer layer) from the continuous
- * CSS translateY(±8px) floating loop (inner layer) so transforms never conflict.
+ * CSS translateY floating loop (inner layer) so transforms never conflict.
  */
 function FloatingParallaxShell({
   children,
@@ -71,20 +71,20 @@ export function ReviewRoundBadge({
       <div
         data-testid="hero-review-badge"
         aria-label={`${SALON_INFO.rating.toFixed(1)}★ · ${SALON_INFO.reviewCount} ${reviewWord}`}
-        className="w-[106px] h-[106px] sm:w-[122px] sm:h-[122px] rounded-full bg-[#FFD23F] text-[#14171A] shadow-[0_16px_34px_rgba(20,23,26,0.16)] flex flex-col items-center justify-center text-center px-2 -rotate-6 select-none"
+        className="w-[86px] h-[86px] sm:w-[122px] sm:h-[122px] rounded-full bg-[#FFD23F] text-[#14171A] shadow-[0_8px_18px_rgba(20,23,26,0.14)] sm:shadow-[0_16px_34px_rgba(20,23,26,0.16)] flex flex-col items-center justify-center text-center px-1.5 sm:px-2 -rotate-6 select-none"
       >
-        <span className="inline-flex items-center gap-0.5 text-[24px] sm:text-[28px] font-bold tracking-tight leading-none tabular-nums">
+        <span className="inline-flex items-center gap-0.5 text-[20px] sm:text-[28px] font-bold tracking-tight leading-none tabular-nums">
           {SALON_INFO.rating.toFixed(1)}
           <Star
-            className="w-4 h-4 sm:w-[18px] sm:h-[18px] fill-[#14171A] text-[#14171A] -mt-0.5"
+            className="w-3.5 h-3.5 sm:w-[18px] sm:h-[18px] fill-[#14171A] text-[#14171A] -mt-0.5"
             aria-hidden="true"
           />
         </span>
         <span
           aria-hidden="true"
-          className="my-1 w-1.5 h-1.5 rounded-full bg-[#14171A]/35"
+          className="my-0.5 sm:my-1 w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#14171A]/35"
         />
-        <span className="text-[11px] sm:text-[12.5px] font-semibold leading-none text-[#14171A] tabular-nums">
+        <span className="text-[10.5px] sm:text-[12.5px] font-semibold leading-none text-[#14171A] tabular-nums">
           {SALON_INFO.reviewCount} {reviewWord}
         </span>
       </div>
@@ -191,9 +191,9 @@ export function FloatingPawBadge({
       <div
         data-testid="hero-paw-badge"
         aria-hidden="true"
-        className="w-13 h-13 sm:w-15 sm:h-15 rounded-full bg-[#2558FF] text-white shadow-[0_14px_28px_rgba(37,88,255,0.32)] flex items-center justify-center -rotate-12 select-none"
+        className="w-11 h-11 sm:w-15 sm:h-15 rounded-full bg-[#2558FF] text-white shadow-[0_8px_16px_rgba(37,88,255,0.24)] sm:shadow-[0_14px_28px_rgba(37,88,255,0.32)] flex items-center justify-center -rotate-12 select-none"
       >
-        <svg viewBox="0 0 32 32" className="w-6 h-6 sm:w-7 sm:h-7" fill="currentColor">
+        <svg viewBox="0 0 32 32" className="w-5 h-5 sm:w-7 sm:h-7" fill="currentColor">
           <ellipse cx="9.2" cy="12.2" rx="2.7" ry="3.6" transform="rotate(-18 9.2 12.2)" />
           <ellipse cx="14.2" cy="8.5" rx="2.6" ry="3.7" transform="rotate(-5 14.2 8.5)" />
           <ellipse cx="19.6" cy="8.9" rx="2.6" ry="3.7" transform="rotate(8 19.6 8.9)" />
@@ -236,24 +236,24 @@ export function ServiceTicketLabel({
       floatDelaySec={-0.9}
       className={className}
     >
-      <div className="drop-shadow-[0_16px_26px_rgba(20,23,26,0.18)] rotate-[2.5deg] transition-transform duration-200 hover:scale-[1.03] hover:rotate-0">
+      <div className="drop-shadow-[0_8px_14px_rgba(20,23,26,0.14)] sm:drop-shadow-[0_16px_26px_rgba(20,23,26,0.18)] rotate-[2deg] sm:rotate-[2.5deg] transition-transform duration-150 sm:hover:scale-[1.03] sm:hover:rotate-0 active:scale-[0.97]">
         <button
           type="button"
           data-testid="hero-service-ticket"
           onClick={onSelectService}
           aria-label={ariaLabel}
-          className="ticket-notched-mask group flex items-stretch bg-white text-[#14171A] rounded-2xl overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14171A]"
+          className="ticket-notched-mask group min-h-[48px] flex items-stretch bg-white text-[#14171A] rounded-2xl overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14171A]"
         >
           {/* Bold flat coral ticket stub */}
-          <span className="bg-[#FF5A36] text-white pl-4 pr-3 py-3 sm:pl-4.5 sm:pr-3.5 sm:py-3.5 flex items-center justify-center shrink-0">
+          <span className="bg-[#FF5A36] text-white pl-3.5 pr-2.5 py-2.5 sm:pl-4.5 sm:pr-3.5 sm:py-3.5 flex items-center justify-center shrink-0">
             <Scissors
-              className="w-4 h-4 sm:w-[18px] sm:h-[18px] transition-transform duration-200 group-hover:-rotate-12"
+              className="w-4 h-4 sm:w-[18px] sm:h-[18px] transition-transform duration-200 sm:group-hover:-rotate-12"
               aria-hidden="true"
             />
           </span>
 
           {/* Perforated tear divider + service details */}
-          <span className="border-l-2 border-dashed border-[#14171A]/15 pl-3.5 pr-5 sm:pl-4 sm:pr-5.5 py-2.5 sm:py-3 text-left flex flex-col justify-center">
+          <span className="border-l-2 border-dashed border-[#14171A]/15 pl-3 pr-4 sm:pl-4 sm:pr-5.5 py-2 sm:py-3 text-left flex flex-col justify-center">
             <span className="font-sans text-[13px] sm:text-sm font-bold tracking-tight text-[#14171A] whitespace-nowrap leading-snug">
               {title}
             </span>

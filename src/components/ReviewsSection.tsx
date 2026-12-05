@@ -1,6 +1,8 @@
+import { useRef, useState } from 'react';
 import { ExternalLink, Star } from 'lucide-react';
 import { motion } from 'motion/react';
 import { CLIENT_REVIEWS, Locale, SALON_INFO } from '../data/salonData';
+import { getActiveCarouselIndex } from '../utils/mobileHelpers';
 import {
   EDITORIAL_EASE,
   EditorialStarburst,
@@ -23,6 +25,8 @@ const LABELS: Record<
     googleLink: string;
     ownerResponseLabel: string;
     highlightNote: string;
+    carouselLabel: string;
+    reviewSlide: string;
   }
 > = {
   en: {
@@ -34,6 +38,8 @@ const LABELS: Record<
     googleLink: 'Read all 280 reviews on Google',
     ownerResponseLabel: 'Response from City Pet Grooming',
     highlightNote: 'Dog-loving, patient & detail-oriented care',
+    carouselLabel: 'Client reviews carousel',
+    reviewSlide: 'Read review by',
   },
   ro: {
     kicker: 'Încredere în București',
@@ -44,19 +50,47 @@ const LABELS: Record<
     googleLink: 'Vezi toate cele 280 recenzii pe Google',
     ownerResponseLabel: 'Răspuns City Pet Grooming',
     highlightNote: 'Răbdare, blândețe și atenție la fiecare detaliu',
+    carouselLabel: 'Carusel recenzii clienți',
+    reviewSlide: 'Citește recenzia lui',
   },
 };
 
 export function ReviewsSection({ locale }: ReviewsSectionProps) {
   const t = LABELS[locale];
+  const railRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleScroll = () => {
+    const rail = railRef.current;
+    if (!rail || CLIENT_REVIEWS.length <= 1) return;
+    const firstCard = rail.firstElementChild as HTMLElement | null;
+    const stride = (firstCard?.offsetWidth ?? 320) + 16;
+    setActiveIndex(
+      getActiveCarouselIndex(rail.scrollLeft, stride, CLIENT_REVIEWS.length)
+    );
+  };
+
+  const scrollToReview = (index: number) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const card = rail.children[index] as HTMLElement | undefined;
+    if (card) {
+      card.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'start',
+        block: 'nearest',
+      });
+      setActiveIndex(index);
+    }
+  };
 
   return (
     <section
       id="reviews"
-      className="scroll-mt-20 py-20 sm:py-24 bg-editorial-grid border-b border-[#E2DCD0]"
+      className="scroll-mt-16 md:scroll-mt-20 py-16 sm:py-24 bg-editorial-grid border-b border-[#E2DCD0] overflow-x-clip"
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+        <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-6">
           <div className="max-w-2xl">
             <div className="flex items-center gap-2.5">
               <p className="text-sm font-medium text-[#8C6A47]">{t.kicker}</p>
@@ -66,31 +100,33 @@ export function ReviewsSection({ locale }: ReviewsSectionProps) {
                 className="text-[#C9A47F]"
               />
             </div>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#222726] leading-snug">
+            <h2 className="mt-2 font-display text-[clamp(1.85rem,7.4vw,2.45rem)] sm:text-4xl font-semibold tracking-tight text-[#222726] leading-snug">
               {t.headingBefore}{' '}
               <HandDrawnCircle delay={0.12} className="tabular-nums">
                 {t.headingCircled}
               </HandDrawnCircle>{' '}
               {t.headingAfter}
             </h2>
-            <p className="mt-3 text-base text-[#555956]">{t.summary}</p>
+            <p className="mt-3 text-base text-[#555956] leading-relaxed">
+              {t.summary}
+            </p>
           </div>
 
           <a
             href={SALON_INFO.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#222726] hover:text-[#8C6A47] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
+            className="inline-flex items-center gap-2 min-h-[44px] py-2 text-sm sm:text-base font-semibold text-[#222726] hover:text-[#8C6A47] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 self-start md:self-auto"
           >
             <span>{t.googleLink}</span>
-            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
           </a>
         </RevealBlock>
 
         {/* Clean rating summary bar */}
         <RevealBlock
           delay={0.06}
-          className="mt-8 pb-8 border-b border-[#DCD5C7] flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#555956]"
+          className="mt-6 sm:mt-8 pb-6 sm:pb-8 border-b border-[#DCD5C7] flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-sm sm:text-base text-[#555956]"
         >
           <div className="inline-flex items-center gap-2">
             <span className="font-display text-2xl font-bold text-[#222726] tabular-nums">
@@ -113,25 +149,33 @@ export function ReviewsSection({ locale }: ReviewsSectionProps) {
           <span className="tabular-nums">
             {SALON_INFO.reviewCount} Google Reviews
           </span>
-          <span aria-hidden="true">·</span>
-          <span>{t.highlightNote}</span>
+          <span aria-hidden="true" className="hidden sm:inline">
+            ·
+          </span>
+          <span className="w-full sm:w-auto">{t.highlightNote}</span>
         </RevealBlock>
 
-        {/* Authentic client reviews grid */}
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Mobile & Tablet (< lg): Swipeable scroll-snap carousel with visible peek of next card; Desktop (lg+): 3-col grid */}
+        <div
+          ref={railRef}
+          onScroll={handleScroll}
+          data-testid="reviews-carousel"
+          aria-label={t.carouselLabel}
+          className="mt-8 sm:mt-10 flex lg:grid lg:grid-cols-3 gap-4 lg:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scrollbar-none -mx-5 px-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 pb-2 lg:pb-0"
+        >
           {CLIENT_REVIEWS.map((review, index) => (
             <motion.article
               key={review.id}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.18 }}
+              viewport={{ once: true, amount: 0.12 }}
               transition={{
                 duration: 0.45,
                 delay: index * 0.08,
                 ease: EDITORIAL_EASE,
               }}
               whileHover={{ y: -4 }}
-              className="flex flex-col justify-between bg-[#FAF8F4] rounded-2xl border border-[#DCD5C7] p-6 sm:p-7 hover:border-[#C9A47F] hover:shadow-[0_14px_34px_rgba(34,39,38,0.06)] transition-[border-color,box-shadow] duration-200"
+              className="w-[84vw] max-w-[330px] md:w-[62vw] md:max-w-[440px] lg:w-auto lg:max-w-none shrink-0 snap-start scroll-ml-5 sm:scroll-ml-6 flex flex-col justify-between bg-[#FAF8F4] rounded-2xl border border-[#DCD5C7] p-6 sm:p-7 hover:border-[#C9A47F] lg:hover:shadow-[0_14px_34px_rgba(34,39,38,0.06)] transition-[border-color,box-shadow] duration-200"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
@@ -166,7 +210,7 @@ export function ReviewsSection({ locale }: ReviewsSectionProps) {
                   ))}
                 </div>
 
-                <p className="mt-4 text-sm sm:text-[15px] text-[#222726] leading-relaxed">
+                <p className="mt-4 text-base lg:text-[15px] text-[#222726] leading-relaxed">
                   “{review.text}”
                 </p>
               </div>
@@ -176,13 +220,41 @@ export function ReviewsSection({ locale }: ReviewsSectionProps) {
                   <p className="text-xs font-semibold text-[#8C6A47]">
                     {t.ownerResponseLabel}
                   </p>
-                  <p className="mt-1 text-xs text-[#555956] leading-relaxed">
+                  <p className="mt-1 text-sm lg:text-xs text-[#555956] leading-relaxed">
                     {review.ownerReply}
                   </p>
                 </div>
               )}
             </motion.article>
           ))}
+        </div>
+
+        {/* Swipe indicator dots (< lg only) with full 44x44px touch targets */}
+        <div
+          className="lg:hidden mt-3 flex items-center justify-center gap-1"
+          role="tablist"
+          aria-label={t.carouselLabel}
+        >
+          {CLIENT_REVIEWS.map((review, idx) => {
+            const active = activeIndex === idx;
+            return (
+              <button
+                key={review.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                aria-label={`${t.reviewSlide} ${review.author}`}
+                onClick={() => scrollToReview(idx)}
+                className="w-11 h-11 inline-flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  className={`h-2 rounded-full transition-all duration-200 ${
+                    active ? 'w-6 bg-[#222726]' : 'w-2 bg-[#222726]/25'
+                  }`}
+                />
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

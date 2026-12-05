@@ -73,6 +73,16 @@
   }
 }
 
+@keyframes heroFloatGentle {
+  0%,
+  100% {
+    transform: translate3d(0, -4px, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
 @keyframes heroStickerSpin {
   from {
     transform: rotate(0deg);
@@ -92,6 +102,49 @@
 .animate-hero-spin {
   animation: heroStickerSpin 18s linear infinite;
   will-change: transform;
+}
+
+/* Lighter shadows & gentler GPU-only floating on mobile/touch to avoid Android scroll lag */
+@media (max-width: 767px), (hover: none) {
+  .pet-cutout-shadow {
+    filter: drop-shadow(0 8px 12px rgba(34, 39, 38, 0.12));
+  }
+
+  .hero-pet-shadow {
+    filter: drop-shadow(0 8px 12px rgba(20, 23, 26, 0.1));
+  }
+
+  .animate-hero-float {
+    animation-name: heroFloatGentle;
+  }
+
+  .animate-hero-spin {
+    animation: none;
+  }
+}
+
+/* Smooth radial ground shadow without heavy CSS blur() filters on mobile */
+.pet-ground-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(20, 23, 26, 0.2) 0%,
+    rgba(20, 23, 26, 0.08) 46%,
+    rgba(20, 23, 26, 0) 74%
+  );
+}
+
+/* Hide scrollbars cleanly on touch scroll-snap rails */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe-area bottom padding helper for iOS home indicator */
+.pb-safe {
+  padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
 }
 
 /* True transparent semicircular ticket cutouts on left & right edges */

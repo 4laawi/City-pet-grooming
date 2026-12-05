@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import { PawPrint } from 'lucide-react';
+import {
+  buildWebpSrcSet,
+  getResponsiveImageSpec,
+} from '../utils/imageManifest';
 
 interface SafePetImageProps {
   src: string;
@@ -8,6 +12,8 @@ interface SafePetImageProps {
   objectPosition?: string;
   fallbackTitle?: string;
   eager?: boolean;
+  sizes?: string;
+  fetchPriority?: 'high' | 'low' | 'auto';
 }
 
 export function SafePetImage({
@@ -17,8 +23,11 @@ export function SafePetImage({
   objectPosition = 'center center',
   fallbackTitle = 'City Pet Grooming',
   eager = false,
+  sizes,
+  fetchPriority,
 }: SafePetImageProps) {
   const [failed, setFailed] = useState(false);
+  const spec = getResponsiveImageSpec(src);
 
   if (failed) {
     return (
@@ -33,15 +42,30 @@ export function SafePetImage({
     );
   }
 
+  const resolvedPriority = fetchPriority ?? (eager ? 'high' : 'auto');
+
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading={eager ? 'eager' : 'lazy'}
-      referrerPolicy="no-referrer"
-      style={{ objectPosition }}
-      onError={() => setFailed(true)}
-      className={className}
-    />
+    <picture className="contents">
+      {spec && (
+        <source
+          type="image/webp"
+          srcSet={buildWebpSrcSet(spec)}
+          sizes={sizes ?? spec.defaultSizes}
+        />
+      )}
+      <img
+        src={src}
+        alt={alt}
+        width={spec?.width}
+        height={spec?.height}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding={eager ? 'sync' : 'async'}
+        fetchPriority={resolvedPriority}
+        referrerPolicy="no-referrer"
+        style={{ objectPosition }}
+        onError={() => setFailed(true)}
+        className={className}
+      />
+    </picture>
   );
 }
